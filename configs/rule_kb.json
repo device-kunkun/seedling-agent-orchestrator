@@ -1,0 +1,232 @@
+{
+  "leaf_to_stage": {
+    "立针": "第一完全叶伸长期",
+    "一叶": "第一完全叶伸长期",
+    "一叶一心": "第一完全叶伸长期",
+    "二叶": "离乳期",
+    "二叶一心": "离乳期",
+    "三叶": "离乳期",
+    "三叶一心": "移栽期"
+  },
+  "rules": {
+    "temperature": [
+      {
+        "stage": "播种到出苗",
+        "condition": "床温",
+        "operator": ">",
+        "value": 32,
+        "action": "打开大棚两头通风，下午16-17点关闭通风"
+      },
+      {
+        "stage": "第一完全叶伸长期",
+        "condition": "床温",
+        "operator": "<",
+        "value": 22,
+        "action": "保持温度，防止低温影响生长"
+      },
+      {
+        "stage": "第一完全叶伸长期",
+        "condition": "床温",
+        "operator": ">",
+        "value": 28,
+        "action": "及时通风炼苗，控制第一叶鞘高度 ≤ 3cm"
+      },
+      {
+        "stage": "离乳期",
+        "condition": "床温",
+        "operator": ">",
+        "value": 25,
+        "action": "大通风炼苗，控制叶耳间距 ≈ 1cm"
+      },
+      {
+        "stage": "移栽前",
+        "condition": "夜间温度",
+        "operator": ">",
+        "value": 10,
+        "action": "昼夜通风，做好“三带”：肥料、药物、防病菌剂"
+      }
+    ],
+    "water": [
+      {
+        "stage": "种子根发育期",
+        "condition": "土壤湿度",
+        "operator": ">",
+        "value": "适宜",
+        "action": "白天撤膜散墒，晚上复膜，露种处适当复土"
+      },
+      {
+        "stage": "第一完全叶伸长期",
+        "condition": "土壤湿度",
+        "operator": "<",
+        "value": "过干",
+        "action": "补水，否则少浇或不浇"
+      },
+      {
+        "stage": "离乳期",
+        "condition": "土面发白且根系发育良好，早晚心叶叶尖不吐水，午间心叶不卷曲",
+        "operator": "==",
+        "value": true,
+        "action": "早晨8点左右浇水一次，浇透"
+      },
+      {
+        "stage": "移栽前",
+        "condition": "秧苗状态",
+        "operator": "==",
+        "value": "不萎蔫",
+        "action": "不浇水，控水蹲苗壮根，保持饥渴状态"
+      }
+    ],
+    "disease": [
+      {
+        "stage": "秧苗1.5叶期前",
+        "condition": "酸水浇施",
+        "operator": "==",
+        "value": false,
+        "action": "普浇酸水，pH 3.5-4，维持苗床pH ≈ 5"
+      },
+      {
+        "stage": "秧苗1.5叶期及以后",
+        "condition": "立枯病防治",
+        "operator": "==",
+        "value": false,
+        "action": "叶面喷施杀菌剂：3%育苗灵 15-20ml/㎡ 或 30%瑞苗青 1.5-2ml/㎡，兑水喷施"
+      }
+    ],
+    "weed": [
+      {
+        "stage": "稗草2叶期前",
+        "condition": "稗草存在",
+        "operator": "==",
+        "value": true,
+        "action": "茎叶喷雾 10%千金 60-80ml/亩，兑水15L"
+      },
+      {
+        "stage": "苗床有阔叶杂草",
+        "condition": "阔叶杂草存在",
+        "operator": "==",
+        "value": true,
+        "action": "混配48%排草丹160-180ml/亩，茎叶喷雾"
+      }
+    ],
+    "fertilizer": [
+      {
+        "stage": "秧苗1.5叶期",
+        "condition": "氮肥追施",
+        "operator": "==",
+        "value": false,
+        "action": "追纯氮1g/盘（硫酸铵5g/盘 或 尿素2g/盘）"
+      },
+      {
+        "stage": "秧苗2.5叶期",
+        "condition": "氮肥追施",
+        "operator": "==",
+        "value": false,
+        "action": "追纯氮1g/盘（硫酸铵5g/盘 或 尿素2g/盘）"
+      }
+    ],
+    "frost": [
+      {
+        "stage": "夜间",
+        "condition": "气温",
+        "operator": "<",
+        "value": 0,
+        "action": "棚内薰烟增温，防止秧苗冻害"
+      }
+    ],
+    "drainage": [
+      {
+        "stage": "大棚管理",
+        "condition": "四周积水",
+        "operator": ">",
+        "value": 0,
+        "action": "疏通排水沟，彻底排水，确保旱育状态"
+      }
+    ],
+    "light": [
+      {
+        "stage": "育秧期间",
+        "condition": "DLI",
+        "operator": ">=",
+        "value": 5,
+        "action": "保证水稻育秧期间日光累积量 ≥ 5 mol/m2/d"
+      },
+      {
+        "stage": "第一完全叶伸长期",
+        "condition": "空气温度",
+        "operator": "between",
+        "value": [22, 26],
+        "action": "控制空气温度在 22~26℃，参照DB23/T 3758标准"
+      },
+      {
+        "stage": "离乳期",
+        "condition": "空气温度",
+        "operator": "between",
+        "value": [22, 24],
+        "action": "控制空气温度在 22~24℃，参照DB23/T 3758标准"
+      },
+      {
+        "stage": "移栽期",
+        "condition": "空气温度",
+        "operator": "between",
+        "value": [18, 20],
+        "action": "控制空气温度在 18~20℃，参照DB23/T 3758标准"
+      },
+      {
+        "stage": "补光灯光谱配置",
+        "condition": "光谱类型",
+        "operator": "==",
+        "value": "LED",
+        "action": "以红光（610~720nm）、蓝光（400~500nm）为主，适当增加远红光比例"
+      },
+      {
+        "stage": "补光灯选择",
+        "condition": "LED参数",
+        "operator": "==",
+        "value": "标准",
+        "action": "自动开关，额定电压220V，额定功率60~80W，符合NY/T 3657-2020"
+      },
+      {
+        "stage": "第一积温带",
+        "condition": "补光PPFD",
+        "operator": "between",
+        "value": [300, 500],
+        "action": "补光时长 10~16 h"
+      },
+      {
+        "stage": "第二积温带",
+        "condition": "补光PPFD",
+        "operator": "between",
+        "value": [300, 500],
+        "action": "补光时长 10~17 h"
+      },
+      {
+        "stage": "第三积温带",
+        "condition": "补光PPFD",
+        "operator": "between",
+        "value": [400, 500],
+        "action": "补光时长 13~16 h"
+      },
+      {
+        "stage": "第四积温带",
+        "condition": "补光PPFD",
+        "operator": "between",
+        "value": [450, 500],
+        "action": "补光时长 16~18 h"
+      },
+      {
+        "stage": "第五积温带",
+        "condition": "补光PPFD",
+        "operator": "between",
+        "value": [500, 550],
+        "action": "补光时长 15~16 h"
+      },
+      {
+        "stage": "第六积温带",
+        "condition": "补光PPFD",
+        "operator": "between",
+        "value": [500, 550],
+        "action": "补光时长 15~16 h"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Runtime data
+runs/
+logs/
+outputs/
+*.log
+*.jsonl
+*.sqlite*
+
+# Private datasets and model artifacts
+data/
+datasets/
+sample_data/images/
+models/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.ckpt
+*.jpg
+*.jpeg
+*.png
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

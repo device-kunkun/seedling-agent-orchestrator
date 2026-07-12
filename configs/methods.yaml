@@ -1,0 +1,135 @@
+methods:
+  - method_name: WATER_PULSE
+    desc: "短时浇水。用于轻度缺水或需要快速补水时。"
+    args_schema:
+      volume_ml: {min: 50, max: 500, default: 200}
+      duration_sec: {min: 5, max: 120, default: 30}
+    constraints:
+      cooldown_sec: 300
+      forbidden_if:
+        - "temp_c < 5"
+      mutex_with: ["WATER_DEEP"]
+
+  - method_name: WATER_DEEP
+    desc: "深度浇水。用于明显缺水或需要一次性补足水分时。"
+    args_schema:
+      volume_ml: {min: 200, max: 2000, default: 800}
+      duration_sec: {min: 30, max: 600, default: 180}
+    constraints:
+      cooldown_sec: 900
+      forbidden_if:
+        - "temp_c < 5"
+      mutex_with: ["WATER_PULSE"]
+
+  - method_name: VENTILATE_ON
+    desc: "开启通风。用于降温、降湿、炼苗或空气交换。"
+    args_schema:
+      duration_min: {min: 5, max: 120, default: 15}
+    constraints:
+      cooldown_sec: 300
+      forbidden_if: []
+      mutex_with: []
+
+  - method_name: LIGHT_SUPPLEMENT_ON
+    desc: "开启补光。用于光照不足、需要补充光周期或提高有效光量时。"
+    args_schema:
+      duration_min: {min: 5, max: 720, default: 60}
+      intensity_pct: {min: 10, max: 100, default: 60}
+    constraints:
+      cooldown_sec: 300
+      forbidden_if: []
+      mutex_with: []
+
+  - method_name: HEAT_ON
+    desc: "开启加热。用于低温条件下提升环境温度。"
+    args_schema: {}
+    constraints:
+      cooldown_sec: 300
+      forbidden_if: []
+      mutex_with: ["HEAT_OFF"]
+
+  - method_name: HEAT_OFF
+    desc: "关闭加热。用于温度已达标或避免过热。"
+    args_schema: {}
+    constraints:
+      cooldown_sec: 60
+      forbidden_if: []
+      mutex_with: ["HEAT_ON"]
+
+  - method_name: TOPR1_ON
+    desc: "打开东侧顶部卷帘。用于通风、降温或炼苗。"
+    args_schema: {}
+    constraints:
+      cooldown_sec: 60
+      forbidden_if: []
+      mutex_with: ["TOPR1_OFF"]
+
+  - method_name: TOPR1_OFF
+    desc: "关闭东侧顶部卷帘。用于保温、防风或停止顶部通风。"
+    args_schema: {}
+    constraints:
+      cooldown_sec: 60
+      forbidden_if: []
+      mutex_with: ["TOPR1_ON"]
+
+  - method_name: TOPR2_ON
+    desc: "打开西侧顶部卷帘。用于通风、降温或炼苗。"
+    args_schema: {}
+    constraints:
+      cooldown_sec: 60
+      forbidden_if: []
+      mutex_with: ["TOPR2_OFF"]
+
+  - method_name: TOPR2_OFF
+    desc: "关闭西侧顶部卷帘。用于保温、防风或停止顶部通风。"
+    args_schema: {}
+    constraints:
+      cooldown_sec: 60
+      forbidden_if: []
+      mutex_with: ["TOPR2_ON"]
+
+  - method_name: SHOR1_ON
+    desc: "打开东侧肩部卷帘。用于侧向通风。"
+    args_schema: {}
+    constraints:
+      cooldown_sec: 60
+      forbidden_if: []
+      mutex_with: ["SHOR1_OFF"]
+
+  - method_name: SHOR1_OFF
+    desc: "关闭东侧肩部卷帘。用于保温或停止侧向通风。"
+    args_schema: {}
+    constraints:
+      cooldown_sec: 60
+      forbidden_if: []
+      mutex_with: ["SHOR1_ON"]
+
+  - method_name: SHOR2_ON
+    desc: "打开西侧肩部卷帘。用于侧向通风。"
+    args_schema: {}
+    constraints:
+      cooldown_sec: 60
+      forbidden_if: []
+      mutex_with: ["SHOR2_OFF"]
+
+  - method_name: SHOR2_OFF
+    desc: "关闭西侧肩部卷帘。用于保温或停止侧向通风。"
+    args_schema: {}
+    constraints:
+      cooldown_sec: 60
+      forbidden_if: []
+      mutex_with: ["SHOR2_ON"]
+
+  - method_name: NO_OP_WAIT
+    desc: "不执行动作，继续观察，等待下一轮数据。"
+    constraints:
+      cooldown_sec: 0
+      forbidden_if: []
+      mutex_with: []
+
+  - method_name: ALERT_CHECK_SENSOR
+    desc: "触发告警，提示检查传感器、视觉模型或输入数据。"
+    constraints:
+      cooldown_sec: 0
+      forbidden_if: []
+      mutex_with: []
