@@ -114,7 +114,13 @@ def _mqtt_publish(topic: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         return {"ok": False, "error": str(e), "host": host, "port": port, "topic": topic}
 
 
-def execute_method(unit_id: str, method_name: str, args: Dict[str, Any]) -> Dict[str, Any]:
+def execute_method(
+    unit_id: str,
+    method_name: str,
+    args: Dict[str, Any],
+    *,
+    emit_logs: bool = True,
+) -> Dict[str, Any]:
     """
     Control command execution:
     - Default: simulated execution (backward compatible)
@@ -124,7 +130,8 @@ def execute_method(unit_id: str, method_name: str, args: Dict[str, Any]) -> Dict
     payload = _build_command_payload(unit_id, method_name, args)
 
     if mode != "mqtt":
-        print(f"[EXECUTE-SIM] unit={unit_id} method={method_name} args={args}")
+        if emit_logs:
+            print(f"[EXECUTE-SIM] unit={unit_id} method={method_name} args={args}")
         return {"ok": True, "message": "executed (simulated)", "mode": "simulated", "command_payload": payload}
 
     device_code = os.environ.get("MQTT_DEVICE_CODE", unit_id)
@@ -133,11 +140,13 @@ def execute_method(unit_id: str, method_name: str, args: Dict[str, Any]) -> Dict
     pub = _mqtt_publish(topic, payload)
 
     if pub.get("ok"):
-        print(f"[EXECUTE-MQTT] unit={unit_id} method={method_name} topic={topic} args={args}")
+        if emit_logs:
+            print(f"[EXECUTE-MQTT] unit={unit_id} method={method_name} topic={topic} args={args}")
         return {"ok": True, "message": "executed via mqtt", "mode": "mqtt", "topic": topic, "publish": pub}
 
     # Fall back to simulated path to keep workflow resilient
-    print(f"[EXECUTE-MQTT-FAILED] unit={unit_id} method={method_name} topic={topic} error={pub}")
+    if emit_logs:
+        print(f"[EXECUTE-MQTT-FAILED] unit={unit_id} method={method_name} topic={topic} error={pub}")
     return {
         "ok": False,
         "message": "mqtt publish failed",

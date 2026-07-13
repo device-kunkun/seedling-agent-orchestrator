@@ -1,0 +1,31 @@
+name: Offline demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-demo.txt
+      - name: Install demo dependency
+        run: python -m pip install -r requirements-demo.txt
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run smoke test
+        run: python scripts/smoke_test.py
+      - name: Validate Python and JSON
+        run: |
+          python -m compileall -q app scripts tests
+          python -c "import json, pathlib; [json.loads(p.read_text(encoding='utf-8')) for p in pathlib.Path('configs').glob('*.json')]"
+          python scripts/offline_demo.py --case vision_inference_failed_abnormal --compact | python -m json.tool > /dev/null
