@@ -185,17 +185,31 @@ def _compact_predictions_for_gpt(predictions: Dict[str, Any]) -> Dict[str, Any]:
 # =========================================================
 def _mock_decision(
     state: Dict[str, Any],
+    predictions: Dict[str, Any],
     allowed_methods: List[Dict[str, Any]],
     quality: Dict[str, Any],
 ) -> Dict[str, Any]:
     """Return a deterministic offline decision for demos and smoke tests."""
     names = [item.get("method_name") for item in allowed_methods]
     quality_bad = not quality.get("is_good", True) or bool(quality.get("flags"))
+    vision = predictions.get("model_vision", {})
+    vision_features = vision.get("vision_features", {}) if isinstance(vision, dict) else {}
+    mock_flags = vision_features.get("mock_flags", {}) if isinstance(vision_features, dict) else {}
+    vision_abnormal = bool(mock_flags.get("is_abnormal"))
+    vision_unavailable = isinstance(vision, dict) and vision.get("vision_enabled") is False
 
     if quality_bad and "ALERT_CHECK_SENSOR" in names:
         method_name = "ALERT_CHECK_SENSOR"
         reason = "Mock policy selected a sensor check because data-quality flags are present."
         confidence = 0.85
+    elif (vision_abnormal or vision_unavailable) and "ALERT_CHECK_SENSOR" in names:
+        method_name = "ALERT_CHECK_SENSOR"
+        case_id = vision.get("case_id") or mock_flags.get("case_id") or "unknown"
+        reason = (
+            "Mock policy selected a manual check because the offline vision case "
+            f"'{case_id}' is unavailable or marked abnormal."
+        )
+        confidence = 0.82
     elif "NO_OP_WAIT" in names:
         method_name = "NO_OP_WAIT"
         reason = (
@@ -239,7 +253,7 @@ def decide_with_gpt(
     }
     """
     if os.environ.get("DECISION_MODE", "mock").strip().lower() == "mock":
-        return _mock_decision(state, allowed_methods, quality)
+        return _mock_decision(state, predictions, allowed_methods, quality)
 
     client = _make_client()
 

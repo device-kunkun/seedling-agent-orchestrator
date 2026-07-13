@@ -1,5 +1,8 @@
 # Seedling Agent Orchestrator
 
+[![Offline demo](https://github.com/device-kunkun/seedling-agent-orchestrator/actions/workflows/offline-demo.yml/badge.svg)](https://github.com/device-kunkun/seedling-agent-orchestrator/actions/workflows/offline-demo.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 面向育秧环境的闭环智能体系统：融合传感器状态、视觉模型与农业规则，通过 GPT / OpenAI-compatible 模型完成受约束的工具决策，并由 MQTT 将动作下发到设备侧。
 
 这是我的本科毕业设计作品。我是东北农业大学计算机科学与技术专业 2026 届本科毕业生，项目用于探索 Agent 编排、视觉感知、规则约束与物联网执行之间的工程闭环。
@@ -33,6 +36,33 @@ FastAPI ingestion ──► feature & vision models ──► rule context
 
 The repository is safe to explore without external services. Mock decision-making and simulated execution are the defaults.
 
+### 60-second CLI walkthrough
+
+Run the complete Sense → Perceive → Reason → Validate → Act → Observe loop with built-in synthetic inputs:
+
+```powershell
+python -m pip install -r requirements-demo.txt
+python scripts/offline_demo.py
+```
+
+The command prints a JSON trace and explicitly forces mock decisions plus simulated execution, even if your shell contains settings for real integrations. No API key, MQTT broker, dataset, model weight, frontend, or network request is required.
+
+Try a degraded perception path or inspect all available scenarios:
+
+```powershell
+python scripts/offline_demo.py --case vision_inference_failed_abnormal
+python scripts/offline_demo.py --list-cases
+```
+
+Run the lightweight verification suite:
+
+```powershell
+python -m unittest discover -s tests -v
+python scripts/smoke_test.py
+```
+
+### Full local UI
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -52,12 +82,6 @@ npm run dev
 
 Open `http://127.0.0.1:5173`. Built-in vision cases let the UI demonstrate normal and abnormal seedling states without publishing private images or model artifacts.
 
-Run the dependency-light decision smoke test from the repository root:
-
-```powershell
-python scripts/smoke_test.py
-```
-
 ## Real integrations
 
 Copy `.env.example` to a local `.env` and provide only the integrations you intend to enable:
@@ -76,6 +100,7 @@ app/models_local/    Vision and mechanistic model adapters
 configs/             Action registry and agricultural rule knowledge base
 frontend/            React + TypeScript operations console
 scripts/             Local verification utilities
+tests/               Offline workflow regression tests
 ```
 
 ## Data and models
@@ -86,4 +111,8 @@ Raw seedling images, trained weights, device identifiers, logs and generated out
 
 This is a portfolio release of a graduation project. The current focus is reproducible offline demonstration, safe configuration, and a clear path to real MQTT/vision/LLM integrations.
 
-No license has been added. All rights remain with the author unless stated otherwise.
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) for the lightweight verification path and data-safety rules.
+
+## License
+
+Released under the [MIT License](LICENSE). Third-party dependencies retain their own licenses.
