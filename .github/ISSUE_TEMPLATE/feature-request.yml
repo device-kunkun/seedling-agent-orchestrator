@@ -1,0 +1,56 @@
+name: Feature request
+description: Propose a focused improvement with a clear user need and safe validation path.
+title: "[Feature]: "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please keep proposals focused on reproducible Agent behavior, validation, local observability, safe adapters, or documentation. This repository is not a production or safety-certified controller.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Offline demo and scenarios
+        - Decision safety and validation
+        - Observability and replay
+        - MQTT or vision adapter
+        - Frontend experience
+        - Documentation and community
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: What concrete problem would this solve, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the smallest useful implementation and its expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Safe validation plan
+      description: Explain how the change can be tested with synthetic or built-in data before any real integration.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope confirmation
+      options:
+        - label: This proposal does not require committed credentials, private datasets, real device identifiers, or proprietary model artifacts.
+          required: true

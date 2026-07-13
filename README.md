@@ -36,21 +36,23 @@ FastAPI ingestion ──► feature & vision models ──► rule context
 
 The repository is safe to explore without external services. Mock decision-making and simulated execution are the defaults.
 
-### 60-second CLI walkthrough
+### 3-minute Quick Start
 
 Run the complete Sense → Perceive → Reason → Validate → Act → Observe loop with built-in synthetic inputs:
 
 ```powershell
+git clone https://github.com/device-kunkun/seedling-agent-orchestrator.git
+Set-Location seedling-agent-orchestrator
 python -m pip install -r requirements-demo.txt
-python scripts/offline_demo.py
+python scripts/offline_demo.py --compact
 ```
 
-The command prints a JSON trace and explicitly forces mock decisions plus simulated execution, even if your shell contains settings for real integrations. No API key, MQTT broker, dataset, model weight, frontend, or network request is required.
+The command requires Python 3.9+ and prints a machine-readable JSON trace. It explicitly forces mock decisions plus simulated execution, even if your shell contains settings for real integrations. The demo runtime makes no network request and requires no API key, MQTT broker, dataset, model weight, frontend, or device.
 
-Try a degraded perception path or inspect all available scenarios:
+The default healthy case ends with `NO_OP_WAIT`. Compare it with a simulated vision outage, which safely requests `ALERT_CHECK_SENSOR`:
 
 ```powershell
-python scripts/offline_demo.py --case vision_inference_failed_abnormal
+python scripts/offline_demo.py --case vision_inference_failed_abnormal --compact
 python scripts/offline_demo.py --list-cases
 ```
 
@@ -82,6 +84,15 @@ npm run dev
 
 Open `http://127.0.0.1:5173`. Built-in vision cases let the UI demonstrate normal and abnormal seedling states without publishing private images or model artifacts.
 
+## Current limitations
+
+- This is a portfolio and research prototype, not agronomic advice, a safety-certified controller, or a production device-management platform.
+- The offline policy and bundled vision cases are deterministic demonstrations; they are not evidence of field accuracy or model performance.
+- Real OpenAI-compatible, YOLO, MQTT, and physical actuator paths require separate integration, security, failure-mode, and hardware-interlock validation.
+- The API is intended for trusted local development and does not currently provide authentication, authorization, rate limiting, or multi-tenant isolation. Do not expose it directly to the public internet.
+- Action history, caches, and runtime logs are local/in-memory or file-based and are not designed for distributed or highly available deployment.
+- Model weights, private images, real device identifiers, credentials, and production telemetry are intentionally not included.
+
 ## Real integrations
 
 Copy `.env.example` to a local `.env` and provide only the integrations you intend to enable:
@@ -112,6 +123,8 @@ Raw seedling images, trained weights, device identifiers, logs and generated out
 This is a portfolio release of a graduation project. The current focus is reproducible offline demonstration, safe configuration, and a clear path to real MQTT/vision/LLM integrations.
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) for the lightweight verification path and data-safety rules.
+
+Project resources: [CI](https://github.com/device-kunkun/seedling-agent-orchestrator/actions/workflows/offline-demo.yml) · [Changelog](CHANGELOG.md) · [Bug report](https://github.com/device-kunkun/seedling-agent-orchestrator/issues/new?template=bug-report.yml) · [Feature request](https://github.com/device-kunkun/seedling-agent-orchestrator/issues/new?template=feature-request.yml)
 
 ## License
 

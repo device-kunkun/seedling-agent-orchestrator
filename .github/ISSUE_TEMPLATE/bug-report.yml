@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a reproducible problem in the offline demo, API, UI, validation, or integration adapters.
+title: "[Bug]: "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the project. Use synthetic or built-in mock data and remove credentials, private images, device identifiers, telemetry, and internal URLs before submitting.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Offline CLI or mock cases
+        - Decision or validation logic
+        - FastAPI backend
+        - React frontend
+        - MQTT adapter
+        - Vision adapter
+        - Documentation or CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem
+      description: Describe what failed and its impact.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Provide the smallest sequence using synthetic or built-in data that reproduces the problem.
+      placeholder: |
+        1. Install requirements-demo.txt
+        2. Run python scripts/offline_demo.py ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, Python/Node version, commit, and whether mock/simulate mode was used.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation output
+      description: Paste relevant test output or a sanitized JSON trace. Do not paste secrets or private data.
+      render: text
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Data-safety confirmation
+      options:
+        - label: I removed credentials, private data, real device identifiers, and internal URLs from this report.
+          required: true
